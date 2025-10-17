@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand Colors */
+  --vibrant-orange: #f07e00;
+  --deep-black: #000000;
+  --bright-white: #ffffff;
+  --light-gray: #f8f8f8;
+  --dark-orange: #cc6c00;
+  --charcoal-gray: #333333;
+
+  /* Updated design tokens with modern gradients and glassmorphism support */
+  --background: #fafafa;
+  --foreground: var(--deep-black);
+  --card: rgba(255, 255, 255, 0.7);
+  --card-foreground: var(--deep-black);
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: var(--deep-black);
+  --primary: var(--vibrant-orange);
+  --primary-foreground: var(--bright-white);
+  --secondary: var(--light-gray);
+  --secondary-foreground: var(--charcoal-gray);
+  --muted: var(--light-gray);
+  --muted-foreground: var(--charcoal-gray);
+  --accent: var(--vibrant-orange);
+  --accent-foreground: var(--bright-white);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--bright-white);
+  --border: rgba(0, 0, 0, 0.1);
+  --input: rgba(0, 0, 0, 0.05);
+  --ring: var(--vibrant-orange);
+  --chart-1: var(--vibrant-orange);
+  --chart-2: var(--dark-orange);
+  --chart-3: var(--charcoal-gray);
+  --chart-4: #ffb366;
+  --chart-5: #ff9933;
+  --radius: 1rem;
+  --sidebar: rgba(255, 255, 255, 0.95);
+  --sidebar-foreground: var(--deep-black);
+  --sidebar-primary: var(--vibrant-orange);
+  --sidebar-primary-foreground: var(--bright-white);
+  --sidebar-accent: rgba(0, 0, 0, 0.05);
+  --sidebar-accent-foreground: var(--deep-black);
+  --sidebar-border: rgba(0, 0, 0, 0.1);
+  --sidebar-ring: var(--vibrant-orange);
+}
+
+.dark {
+  /* Dark mode with deep blacks and vibrant accents */
+  --background: #0a0a0a;
+  --foreground: var(--bright-white);
+  --card: rgba(26, 26, 26, 0.7);
+  --card-foreground: var(--bright-white);
+  --popover: rgba(26, 26, 26, 0.95);
+  --popover-foreground: var(--bright-white);
+  --primary: var(--vibrant-orange);
+  --primary-foreground: var(--bright-white);
+  --secondary: rgba(51, 51, 51, 0.5);
+  --secondary-foreground: var(--bright-white);
+  --muted: rgba(51, 51, 51, 0.5);
+  --muted-foreground: #999999;
+  --accent: var(--vibrant-orange);
+  --accent-foreground: var(--bright-white);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: var(--bright-white);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: var(--vibrant-orange);
+  --chart-1: var(--vibrant-orange);
+  --chart-2: var(--dark-orange);
+  --chart-3: #666666;
+  --chart-4: #ffb366;
+  --chart-5: #ff9933;
+  --sidebar: rgba(0, 0, 0, 0.95);
+  --sidebar-foreground: var(--bright-white);
+  --sidebar-primary: var(--vibrant-orange);
+  --sidebar-primary-foreground: var(--bright-white);
+  --sidebar-accent: rgba(255, 255, 255, 0.1);
+  --sidebar-accent-foreground: var(--bright-white);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: var(--vibrant-orange);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    content-visibility: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-rendering: optimizeLegibility;
+  }
+
+  @supports (font: -apple-system-body) {
+    body {
+      font: -apple-system-body;
+    }
+  }
+}
+
+/* Add modern animated gradient backgrounds */
+@layer utilities {
+  .critical-content {
+    contain: layout style paint;
+  }
+
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #f07e00 0%, #cc6c00 50%, #f07e00 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  .gradient-bg-dark {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  .gradient-mesh {
+    background: radial-gradient(at 0% 0%, rgba(240, 126, 0, 0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(204, 108, 0, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(240, 126, 0, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(204, 108, 0, 0.2) 0px, transparent 50%);
+    animation: mesh-move 20s ease infinite;
+  }
+
+  .gradient-mesh-dark {
+    background: radial-gradient(at 0% 0%, rgba(240, 126, 0, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(204, 108, 0, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(240, 126, 0, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(204, 108, 0, 0.12) 0px, transparent 50%);
+    animation: mesh-move 20s ease infinite;
+  }
+
+  .glass-card {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+  }
+
+  .glass-sidebar {
+    background: var(--sidebar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--sidebar-border);
+  }
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes mesh-move {
+    0%,
+    100% {
+      background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%;
+    }
+    25% {
+      background-position: 100% 0%, 100% 100%, 0% 100%, 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%, 0% 100%, 0% 0%, 100% 0%;
+    }
+    75% {
+      background-position: 0% 100%, 0% 0%, 100% 0%, 100% 100%;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
