@@ -75,8 +75,13 @@
 }
 
 @theme inline {
+<<<<<<< HEAD
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+=======
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+>>>>>>> 5987e0f280d6da54bb7b27867b1188595fc67fa2
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
